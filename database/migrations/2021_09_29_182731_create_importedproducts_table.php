@@ -1,0 +1,38 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateImportedproductsTable extends Migration
+{    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('importedproducts', function (Blueprint $table) {
+            $table->id();
+            $table->string("Bill_ID");
+            $table->string("Product_ID");
+            $table->string("Quantity");
+            $table->string("In_Price");
+            $table->string("Total_Price");
+            $table->string("Available_Quantity");
+            $table->string("Available_Total_Price");
+            
+            
+            $table->timestamps();
+        });
+    }
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('importedproducts');
+    }
+}
