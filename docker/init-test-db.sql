@@ -1,0 +1,2 @@
+CREATE DATABASE IF NOT EXISTS rhdb_test;
+GRANT ALL PRIVILEGES ON rhdb_test.* TO 'rhsm'@'%';

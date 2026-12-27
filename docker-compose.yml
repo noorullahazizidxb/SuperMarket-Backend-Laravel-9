@@ -1,0 +1,52 @@
+# Local development stack. The credentials below are for a throwaway local database only.
+name: devminds-rizq
+
+services:
+  db:
+    image: mysql:8.4
+    container_name: devminds-rizq-db
+    environment:
+      MYSQL_DATABASE: rhdb
+      MYSQL_USER: rhsm
+      MYSQL_PASSWORD: localdev-only
+      MYSQL_ROOT_PASSWORD: localdev-only-root
+    ports:
+      - "127.0.0.1:33090:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-plocaldev-only-root"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  api:
+    container_name: devminds-rizq-api
+    build: ./docker
+    image: rhsm-php:8.6
+    command: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_DATABASE: rhdb
+      DB_USERNAME: rhsm
+      DB_PASSWORD: localdev-only
+      APP_URL: http://localhost:8000
+      FRONTEND_URL: http://localhost:5190
+      PHP_CLI_SERVER_WORKERS: "4"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - .:/app
+      - vendor:/app/vendor
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  vendor:
+  composer-cache:
+    # Reuses the cache downloaded on the first run; harmless if it does not exist yet.
+    name: rhsm_composer-cache

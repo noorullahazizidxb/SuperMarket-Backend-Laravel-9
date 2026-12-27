@@ -15,14 +15,14 @@ class CreateUpdatedImportedProductsTable extends Migration
     {
         Schema::create('updated_imported_products', function (Blueprint $table) {
             $table->id();
-            $table->string("Bill_ID");
-            $table->string("Product_ID");
-            $table->string("Quantity");
-            $table->string("In_Price");
-            $table->string("Total_Price");
-            $table->string("Available_Quantity");
-            $table->string("Available_Total_Price");
-            $table->string("Updated_By");
+            $table->string('Bill_ID');
+            $table->string('Product_ID');
+            $table->string('Quantity');
+            $table->string('In_Price');
+            $table->string('Total_Price');
+            $table->string('Available_Quantity');
+            $table->string('Available_Total_Price');
+            $table->string('Updated_By');
 
             $table->timestamps();
         });

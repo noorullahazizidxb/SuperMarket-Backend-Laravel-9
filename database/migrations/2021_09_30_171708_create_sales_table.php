@@ -15,12 +15,12 @@ class CreateSalesTable extends Migration
     {
         Schema::create('sales', function (Blueprint $table) {
             $table->id();
-            $table->string("Bill_Number");
-            $table->string("Customer_ID");
-            $table->string("Product_ID");
-            $table->string("Quantity");
-            $table->string("Price");
-            $table->string("Total_Price");
+            $table->string('Bill_Number');
+            $table->string('Customer_ID');
+            $table->string('Product_ID');
+            $table->string('Quantity');
+            $table->string('Price');
+            $table->string('Total_Price');
             $table->timestamps();
         });
     }

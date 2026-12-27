@@ -15,14 +15,14 @@ class CreateUpdatedBillsTable extends Migration
     {
         Schema::create('updated_bills', function (Blueprint $table) {
             $table->id();
-            $table->string("Bill_ID");
-            $table->string("Company_ID");
-            $table->string("Sales_Man_ID");
-            $table->string("Total_Money");
-            $table->string("Total_Paid");
-            $table->string("Total_reminder");
-            $table->string("Acount_Type");
-            $table->string("Updated_By");
+            $table->string('Bill_ID');
+            $table->string('Company_ID');
+            $table->string('Sales_Man_ID');
+            $table->string('Total_Money');
+            $table->string('Total_Paid');
+            $table->string('Total_reminder');
+            $table->string('Acount_Type');
+            $table->string('Updated_By');
             $table->timestamps();
         });
     }

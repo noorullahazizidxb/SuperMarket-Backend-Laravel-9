@@ -15,10 +15,10 @@ class CreateSalesmenTable extends Migration
     {
         Schema::create('salesmen', function (Blueprint $table) {
             $table->id();
-            $table->string("Sales_Man_Name");
-            $table->string("Company_Id");
-            $table->string("Phone_Numbers");
-            
+            $table->string('Sales_Man_Name');
+            $table->string('Company_Id');
+            $table->string('Phone_Numbers');
+
             $table->timestamps();
         });
     }

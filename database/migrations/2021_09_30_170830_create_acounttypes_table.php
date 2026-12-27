@@ -15,8 +15,8 @@ class CreateAcounttypesTable extends Migration
     {
         Schema::create('acounttypes', function (Blueprint $table) {
             $table->id();
-            $table->string("Acount_Name");
-            $table->string("Amount_Available");
+            $table->string('Acount_Name');
+            $table->string('Amount_Available');
             $table->timestamps();
         });
     }

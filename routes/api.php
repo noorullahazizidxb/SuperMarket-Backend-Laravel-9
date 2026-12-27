@@ -1,78 +1,69 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\AccountController;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CompanyController;
+use App\Http\Controllers\Api\CustomerController;
+use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\ExpenseController;
+use App\Http\Controllers\Api\LoanController;
+use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\ReportController;
+use App\Http\Controllers\Api\SaleController;
+use App\Http\Controllers\Api\SalesmanController;
+use App\Http\Controllers\Api\SettingController;
+use App\Http\Controllers\Api\SupplierBillController;
+use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ProductController;
-use App\Http\Controllers\Imported_ProductsController;
-use App\Http\Controllers\Imported_BillController;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\CustomerController;
-use App\Http\Controllers\SaleController;
-use App\Http\Controllers\LoanController;
-use App\Http\Controllers\ExpanseController;
-use App\Http\Controllers\CompaniesController;
-use App\Http\Controllers\SalesmanController;
-use App\Http\Controllers\AccountTypeController;
-use App\Http\Controllers\ForPractice_Controller;
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| is assigned the "api" middleware group. Enjoy building your API!
-|
-*/
 
-/*
-use App\Http\Controller\PhotoController;
-If we want to call a manually Created Method Then We Will Use the line 20
-Route::get('/photos/popular', [PhotoController::class, 'popular']);
-If we want to route a resource defualt method then we will use line # 22
-Route::resource('photos', PhotoController::class);*/
-// Route::prefix('Rizq_Halal')->group(function () {
-    
+Route::prefix('v1')->group(function () {
+    Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:login');
+    // Public: the sign-in screen needs the theme and logo.
+    Route::get('settings', [SettingController::class, 'show']);
 
-//     Route::resources([
-//         'Product' => ProductController::class,
-//         'Import_Product' => Imported_ProductsController::class,
-//         'Imported_Bills' => Imported_BillController::class,
-//     ]);
-// });
-//Route For Registering A user
-Route::post('/login',[AuthController::class,'login']);
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get('auth/me', [AuthController::class, 'me']);
+        Route::post('auth/logout', [AuthController::class, 'logout']);
+        Route::post('auth/profile', [AuthController::class, 'updateProfile']);
 
-Route::group(['middleware'=>['auth:sanctum']], function () {
-    Route::prefix('Rizq_Halal')->group(function () {
-    
+        Route::middleware('can:manage-appearance')->group(function () {
+            Route::put('settings/theme', [SettingController::class, 'updateTheme']);
+            Route::post('settings/logo', [SettingController::class, 'updateLogo']);
+            Route::delete('settings/logo', [SettingController::class, 'destroyLogo']);
+        });
 
-        Route::resources([
-            'Product' => ProductController::class,
-            'Import_Product' => Imported_ProductsController::class,
-            'Imported_Bills' => Imported_BillController::class,
-            'Sales' => SaleController::class,
-            'Loans' => LoanController::class,
-            'Customers' => CustomerController::class,
-            'Expanses' => ExpanseController::class,
-            'Companies' => CompaniesController::class,
-            'SalesMan' => SalesmanController::class,
-            'Accounts' => AccountTypeController::class,
-            'ForPractice'=>ForPractice_Controller::class,
-    
-        ]);
-        Route::get('get_sale_bill_number', [SaleController::class, 'get_bill']);
-        Route::get('get_loan_bill_number', [LoanController::class, 'get_bill']);
-        Route::put('pay_loan/{loans}', [LoanController::class, 'pay']);
-        Route::get('get_all_report', [SaleController::class, 'all_report']);
-        Route::get('/Users',[AuthController::class,'get_users']);
-        Route::delete('delete_user/{id}',[AuthController::class,'Delete']);
-        Route::patch('update_user/{user}',[AuthController::class,'put']);
-        Route::post('/signup',[AuthController::class,'register']);
-        
-    
-    });    
-    Route::post('/Logout',[AuthController::class,'logout']);
-    
+        Route::get('products/low-stock', [ProductController::class, 'lowStock']);
+        Route::get('products/lookup', [ProductController::class, 'lookup']);
+        Route::get('products/{product}/barcode', [ProductController::class, 'barcode']);
+        Route::apiResource('products', ProductController::class);
 
+        Route::apiResource('customers', CustomerController::class);
+        Route::apiResource('companies', CompanyController::class);
+        Route::apiResource('salesmen', SalesmanController::class)->parameters(['salesmen' => 'salesman']);
+        Route::apiResource('accounts', AccountController::class)->except('show');
+        Route::apiResource('expenses', ExpenseController::class)->except('show');
+        Route::apiResource('users', UserController::class)->except('show')->middleware('can:manage,App\Models\User');
+
+        Route::apiResource('supplier-bills', SupplierBillController::class)->except('destroy');
+        Route::put('stock-batches/{batch}', [SupplierBillController::class, 'updateBatch']);
+        Route::delete('stock-batches/{batch}', [SupplierBillController::class, 'destroyBatch']);
+
+        Route::get('sales', [SaleController::class, 'index']);
+        Route::post('sales', [SaleController::class, 'store']);
+        Route::put('sales/{sale}', [SaleController::class, 'update']);
+        Route::get('sales/{sale}/receipt', [SaleController::class, 'receipt']);
+
+        Route::get('loans', [LoanController::class, 'index']);
+        Route::post('loans', [LoanController::class, 'store']);
+        Route::put('loans/{loan}', [LoanController::class, 'update']);
+        Route::delete('loans/{loan}', [LoanController::class, 'destroy']);
+        Route::post('loans/{loan}/pay', [LoanController::class, 'pay']);
+        Route::get('loans/{loan}/receipt', [LoanController::class, 'receipt']);
+
+        Route::get('dashboard', DashboardController::class);
+        Route::get('reports/sales', [ReportController::class, 'sales']);
+        Route::get('reports/inventory', [ReportController::class, 'inventory']);
+        Route::get('reports/low-stock', [ReportController::class, 'lowStock']);
+        Route::get('reports/labels', [ReportController::class, 'labels']);
+    });
 });

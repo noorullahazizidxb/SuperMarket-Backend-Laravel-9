@@ -15,13 +15,13 @@ class CreateUpdatedLoansTable extends Migration
     {
         Schema::create('updated_loans', function (Blueprint $table) {
             $table->id();
-            $table->string("Bill_Number");
-            $table->string("Product_ID");
-            $table->string("Customer_ID");
-            $table->string("Quantity");
-            $table->string("Price");
-            $table->string("Total_Price");
-            $table->string("Updated_By")->nullabele();
+            $table->string('Bill_Number');
+            $table->string('Product_ID');
+            $table->string('Customer_ID');
+            $table->string('Quantity');
+            $table->string('Price');
+            $table->string('Total_Price');
+            $table->string('Updated_By')->nullabele();
             $table->timestamps();
         });
     }

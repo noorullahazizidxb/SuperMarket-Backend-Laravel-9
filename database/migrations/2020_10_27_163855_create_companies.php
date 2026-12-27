@@ -15,10 +15,10 @@ class CreateCompanies extends Migration
     {
         Schema::create('companies', function (Blueprint $table) {
             $table->id();
-            $table->string("Company_Name");
-            $table->string("Phone_Numbers");
-            $table->string("Com_Info");
-            $table->string("Path")->nullable();
+            $table->string('Company_Name');
+            $table->string('Phone_Numbers');
+            $table->string('Com_Info');
+            $table->string('Path')->nullable();
             $table->timestamps();
         });
     }

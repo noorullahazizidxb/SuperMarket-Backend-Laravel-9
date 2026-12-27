@@ -15,10 +15,10 @@ class CreateExpansesTable extends Migration
     {
         Schema::create('expanses', function (Blueprint $table) {
             $table->id();
-            $table->string("UserName");
-            $table->string("Expanse");
-            $table->string("Description");
-            $table->string("Acount_Type");
+            $table->string('UserName');
+            $table->string('Expanse');
+            $table->string('Description');
+            $table->string('Acount_Type');
             $table->timestamps();
         });
     }

@@ -2,17 +2,16 @@
 
 namespace Database\Seeders;
 
+use App\Models\Account;
 use Illuminate\Database\Seeder;
 
+/** What every installation needs. Demo content lives in DemoSeeder. */
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     *
-     * @return void
-     */
-    public function run()
+    public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
+        if (! Account::query()->where('is_cash_register', true)->exists()) {
+            (new Account)->forceFill(['name' => 'Shop Cash', 'balance' => 0, 'is_cash_register' => true])->save();
+        }
     }
 }

@@ -15,10 +15,10 @@ class CreateUpdatedExpansesTable extends Migration
     {
         Schema::create('updated_expanses', function (Blueprint $table) {
             $table->id();
-            $table->string("UserName");
-            $table->string("Expanse");
-            $table->string("Description");
-            $table->string("Updated_By")->nullable();
+            $table->string('UserName');
+            $table->string('Expanse');
+            $table->string('Description');
+            $table->string('Updated_By')->nullable();
             $table->timestamps();
         });
     }

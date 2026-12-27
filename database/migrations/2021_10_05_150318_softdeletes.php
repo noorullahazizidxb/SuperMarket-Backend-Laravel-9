@@ -15,31 +15,31 @@ class Softdeletes extends Migration
     {
         Schema::table('sales', function (Blueprint $table) {
             $table->softDeletes();
-            $table->string("Deleted_BY")->nullable();
+            $table->string('Deleted_BY')->nullable();
 
         });
         Schema::table('products', function (Blueprint $table) {
             $table->softDeletes();
-            $table->string("Deleted_BY")->nullable();
+            $table->string('Deleted_BY')->nullable();
 
         });
         Schema::table('loans', function (Blueprint $table) {
             $table->softDeletes();
-            $table->string("Deleted_BY")->nullable();
+            $table->string('Deleted_BY')->nullable();
         });
         Schema::table('expanses', function (Blueprint $table) {
             $table->softDeletes();
-            $table->string("Deleted_BY")->nullable();
+            $table->string('Deleted_BY')->nullable();
 
         });
         Schema::table('importedbills', function (Blueprint $table) {
             $table->softDeletes();
-            $table->string("Deleted_BY")->nullable();
+            $table->string('Deleted_BY')->nullable();
 
         });
         Schema::table('importedproducts', function (Blueprint $table) {
             $table->softDeletes();
-            $table->string("Deleted_BY")->nullable();
+            $table->string('Deleted_BY')->nullable();
 
         });
     }

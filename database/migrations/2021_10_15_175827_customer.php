@@ -16,8 +16,8 @@ class Customer extends Migration
         //
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
-            $table->string("Customer_Name");
-            $table->string("Customer_Phone");
+            $table->string('Customer_Name');
+            $table->string('Customer_Phone');
             $table->timestamps();
         });
     }

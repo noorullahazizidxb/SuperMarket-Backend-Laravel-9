@@ -15,13 +15,13 @@ class CreateUpdatedSalesTable extends Migration
     {
         Schema::create('updated_sales', function (Blueprint $table) {
             $table->id();
-            $table->string("Bill_Number");
-            $table->string("Customer_ID");
-            $table->string("Product_ID");
-            $table->string("Quantity");
-            $table->string("Price");
-            $table->string("Total_Price");
-            $table->string("Updated_By")->nullable();
+            $table->string('Bill_Number');
+            $table->string('Customer_ID');
+            $table->string('Product_ID');
+            $table->string('Quantity');
+            $table->string('Price');
+            $table->string('Total_Price');
+            $table->string('Updated_By')->nullable();
             $table->timestamps();
         });
     }
